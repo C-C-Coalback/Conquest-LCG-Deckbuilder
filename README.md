@@ -51,7 +51,7 @@ You should really probably be installing the requirements in a
 virtual environment but that is not necessary so is left as an 
 exercise to the reader.
 
-# Other userful functionality
+# Other useful functionality
 
 The website supports exporting decks to the
 [Tabletop Simulator](https://steamcommunity.com/sharedfiles/filedetails/?id=2471847304) addon.
