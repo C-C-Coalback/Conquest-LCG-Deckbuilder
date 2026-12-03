@@ -24,8 +24,8 @@ podman run --rm -it --network=host -v ${PWD}:/app -w /app -p 8000:8000 docker.io
 apk add --no-cache gcc g++ musl-dev linux-headers gfortran openblas-dev postgresql-dev python3-dev openblas libpq
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
 pip install --upgrade pip
+pip install -r requirements.txt
 cd conquestdb
 python manage.py makemigrations
 python manage.py migrate
@@ -53,7 +53,7 @@ Start from the root `conquestdbrepo` directory.
 
 ```
 podman run --rm -it --network=host -v ${PWD}:/app -w /app -p 8000:8000 docker.io/python:3.13-alpine ash -c \
-"apk add --no-cache openblas libpq libstdc++ libgcc gfortran openblas-dev && \
+"apk add --no-cache openblas libpq libstdc++ libgcc && \
 source .venv/bin/activate && \
 cd conquestdb && \
 daphne -b 0.0.0.0 -p 8000 conquestdb.asgi:application"
