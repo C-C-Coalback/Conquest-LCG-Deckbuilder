@@ -81,3 +81,7 @@ Faction icon SVGs stolen from [zzorba](https://github.com/zzorba), creator of th
 
 Many thanks to warder808 for allowing me to configure his TTS addon to 
 support importing decks from the site.
+
+# Contributions guidelines
+
+See CONTRIBUTIONS.md
