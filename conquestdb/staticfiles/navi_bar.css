@@ -1,11 +1,30 @@
 @media (min-width: 768px) {
     .navbar-brand-custom {
-      float: left;
-      height: 50px;
-      padding: 15px 15px;
-      font-size: 18px;
-      line-height: 20px;
+        float: left;
+        height: 50px;
+        padding: 15px 15px;
+        font-size: 18px;
+        line-height: 20px;
     }
+}
+
+@media (max-width: 575.98px) {
+    #sidebarNav {
+        background-color: var(--bs-primary);
+    }
+
+    #sidebarNav .nav-link {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    #log-out-cont {
+        margin-left: 0px !important;
+    }
+}
+
+.offcanvas {
+  --bs-offcanvas-width: 280px !important;
 }
 
 @font-face {
@@ -25,6 +44,10 @@
 #log-out-message {
     top: 14px;
     position: relative;
+}
+
+#log-out-cont {
+    margin-left: -130px;
 }
 
 #log-out-button {
