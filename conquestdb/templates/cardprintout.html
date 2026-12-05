@@ -519,7 +519,7 @@
         $(document).ready(function() {
             $('#myForm').on('submit', function(event) {
                 event.preventDefault();
-
+                $('#responseMessage').html('<div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>');
                 $.ajax({
                     url: '/cards/ajax/',  // The URL of the Django view that handles the request
                     type: 'POST',
@@ -550,7 +550,7 @@
                         'csrfmiddlewaretoken': '{{ csrf_token }}' // CSRF token for security
                     },
                     success: function(response) {
-                        $('#responseMessage').text(response.message);  // Update the page dynamically
+                        $('#responseMessage').html(response.message);  // Update the page dynamically
                         const message = response.message;
                         if (message === "REDIRECT") {
                             location.href = "/cards/" + response.image_names[0] + "/";
