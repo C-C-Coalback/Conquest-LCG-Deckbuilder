@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% block title %}{% if deck_name %} {{ deck_name }} {% else %} Deck Data {% endif %} {% endblock %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'deck_data.css' %}">
+    {% if deck_found == "Y" %}
+        <div id="main-deck-info">
+            <div>
+                <div id="deck-header-container">
+                    <h1 id="deck-name">{{ deck_name }} by <a href="/users/{{ creator }}/">{{ creator }}</a></h1>
+                    <h2>Deck Key: {{ deck_key }}</h2>
+                    <div id="button-area">
+                        {% if public == "F" %}
+                            <button class="button" id="publish" onclick="publishDeck();">Publish Deck</button>
+                            <button class="button" id="modify" onclick="modifyDeck();">Modify Deck</button>
+                            <button class="button" id="delete" onclick="deleteDeck();">Delete Deck</button>
+                        {% else %}
+                            <div id="like-area">
+                                <div style="height: 50px;">
+                                    <svg viewBox="0 0 24 24" id="not-liked" fill="none" width="50" height="50" xmlns="http://www.w3.org/2000/svg" onclick="changeLike();"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.00019C10.2006 3.90317 7.19377 3.2551 4.93923 5.17534C2.68468 7.09558 2.36727 10.3061 4.13778 12.5772C5.60984 14.4654 10.0648 18.4479 11.5249 19.7369C11.6882 19.8811 11.7699 19.9532 11.8652 19.9815C11.9483 20.0062 12.0393 20.0062 12.1225 19.9815C12.2178 19.9532 12.2994 19.8811 12.4628 19.7369C13.9229 18.4479 18.3778 14.4654 19.8499 12.5772C21.6204 10.3061 21.3417 7.07538 19.0484 5.17534C16.7551 3.2753 13.7994 3.90317 12 6.00019Z" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                                    <svg viewBox="0 0 16 16" id="liked" fill="none" width="50" height="50" xmlns="http://www.w3.org/2000/svg" onclick="changeLike();" style="display:none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M1.24264 8.24264L8 15L14.7574 8.24264C15.553 7.44699 16 6.36786 16 5.24264V5.05234C16 2.8143 14.1857 1 11.9477 1C10.7166 1 9.55233 1.55959 8.78331 2.52086L8 3.5L7.21669 2.52086C6.44767 1.55959 5.28338 1 4.05234 1C1.8143 1 0 2.8143 0 5.05234V5.24264C0 6.36786 0.44699 7.44699 1.24264 8.24264Z" fill="#f60000"></path> </g></svg>
+                                </div>
+                                <h1 id="like-count">{{ like_count }}</h1>
+                            </div>
+                            {% if public == "OWNER" %}
+                                <button class="button" id="retract" onclick="retractDeck();">Retract Deck</button>
+                            {% elif user.is_authenticated %}
+                                <button class="button" id="copy" onclick="copyDeck();">Copy Deck</button>
+                            {% endif %}
+
+                        {% endif %}
+                        <button class="button" id="download" onclick="downloadDeck();">Download Deck</button>
+                        <button class="button" id="advanced" onclick="sendToAdvanced();">Adv. Details</button>
+                    </div>
+                </div><br>
+                <div class="grid-section" id="factions-box">
+                    <h3 id="factions">Faction(s): {{ factions }}</h3>
+                </div>
+                <div id="large-grid-container">
+                    <div id="large-grid">
+                        <div class="large-grid-section" id="warlord">
+                            <div id="warlord-image-container">
+                                <a href="{{ warlord_link }}">
+                                    <img id="warlord-image" src="{{ warlord_img }}">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="large-grid-section" id="synapse">
+                            <div id="synapse-image-container">
+                                {% if synapse_img != "None" %}
+                                <a href="{{ synapse_link }}">
+                                    <img id="synapse-image" src="{{ synapse_img }}">
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="large-grid-section-pledge" id="pledge">
+                            <div id="pledge-image-container">
+                                {% if pledge_img != "None" %}
+                                <a href="{{ pledge_link }}">
+                                    <img id="pledge-image" src="{{ pledge_img }}">
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div id="deck-grid">
+                            <div class="grid-section" id="sig_cards">
+                                <h2>Signature Squad</h2>
+                                {% for card, link, src in sig_cards %}
+                                    <a href="{{ link }}">
+                                        <div onmouseenter="showImg(this)" onmouseleave="clearImg()" data-src="{{ src }}">
+                                            <h3 class="card-in-deck">{{ card }}</h3>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                            <div class="grid-army-section" id="army_cards">
+                                <h2>Army Units ({{ army_card_count }} + {{ extra_army_cards }})</h2>
+                                {% for card, link, src in army_cards %}
+                                    <a href="{{ link }}">
+                                        <div onmouseenter="showImg(this)" onmouseleave="clearImg()" data-src="{{ src }}">
+                                            <h3 class="card-in-deck">{{ card }}</h3>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                            <div class="grid-section" id="support_cards">
+                                <h2>Supports ({{ support_card_count }} + {{ extra_support_cards }})</h2>
+                                {% for card, link, src in support_cards %}
+                                    <a href="{{ link }}">
+                                        <div onmouseenter="showImg(this)" onmouseleave="clearImg()" data-src="{{ src }}">
+                                            <h3 class="card-in-deck">{{ card }}</h3>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                            <div class="grid-section" id="attachment_cards">
+                                <h2>Attachments ({{ attachment_card_count }} + {{ extra_attachment_cards }})</h2>
+                                {% for card, link, src in attachment_cards %}
+                                    <a href="{{ link }}">
+                                        <div onmouseenter="showImg(this)" onmouseleave="clearImg()" data-src="{{ src }}">
+                                            <h3 class="card-in-deck">{{ card }}</h3>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                            <div class="grid-section" id="event_cards">
+                                <h2>Events ({{ event_card_count }} + {{ extra_event_cards }})</h2>
+                                {% for card, link, src in event_cards %}
+                                    <a href="{{ link }}">
+                                        <div onmouseenter="showImg(this)" onmouseleave="clearImg()" data-src="{{ src }}">
+                                            <h3 class="card-in-deck">{{ card }}</h3>
+                                        </div>
+                                    </a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="container-author-settings" {% if public == "OWNER" %}{% elif not tags %}style="grid-template-columns: 100%;"{% endif %}>
+            <div id="desc-container">
+                <div id="author-desc-container">
+                    <div id="author-desc-text">
+                        <h2>Description from the author</h2>
+                    </div>
+                </div>
+                <div id="description-area">
+                    <div id="desc-id">
+                        <h4 id="desc-text">{{ description|linebreaks }}</h4>
+                    </div>
+                </div>
+            </div>
+            {% if public == "OWNER" %}
+                <div id="tags-container">
+                    <h2>Tagged as:</h2>
+                    {% for tag in all_tags %}
+                    <h3>{{ tag }}<a href="/decks/tag_deck/{{ deck_key }}/{{ tag }}"><input style="margin-left:10px; pointer-events:none;" type="checkbox"{% if tag in tags %} checked{% endif %}></a></h3>
+                    {% endfor %}
+                </div>
+            {% elif tags %}
+                <div id="tags-container">
+                    <h2>Tagged as:</h2>
+                    {% for tag in tags %}
+                    <h3>{{ tag }}</h3>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        {% if public != "F" %}
+            <div id="card-reviews">
+                {% if noc is True %}
+                    <div>
+                        No comments yet.
+                    </div>
+                {% endif %}
+                {% for name, time, text, id in comments %}
+                <div class="comment-class">
+                    <div class="comment-name">
+                        <img class="comment-avatar" src="/media/{{ name }}.jpg" onerror="this.onerror=null; this.src='/static/images/defaultprofile.jpg'">
+                        <p><a href="/users/{{ name }}/">{{ name }}</a><br>{{ time }}</p>
+                    </div>
+                    <h3 class="comment-content">{{ text|linebreaks }}</h3>
+                    {% if user.username == name %}
+                        <form class="delete-comment" method="post">
+                            {% csrf_token %}
+                                    <input name="username" value="{{ user.username }}" style="display:none;">
+                                    <input name="flag" value="DELETE" style="display:none;">
+                                    <input name="idcomment" value="{{ id }}" style="display:none;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            <form id="comment-form" method="post">
+                {% csrf_token %}
+                <p>Write a comment using the text box below.</p>
+                <input id="username" name="username" value="{{ user.username }}" style="display:none;">
+                <input name="flag" value="POST" style="display:none;">
+                <textarea id="commentInput" name="comment" rows="10" cols="80"></textarea><br>
+                <button type="submit" style="color:black">Submit</button>
+            </form>
+        {% endif %}
+        <img id="cursor-follower" src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png">
+    {% else %}
+        <h2>deck not found</h2>
+    {% endif %}
+<script>
+    var mouse_x = 0;
+    var mouse_y = 0;
+    var deck_text = "{{ deck_content }}";
+    deck_text = deck_text.split("|||").join("\n");
+    deck_text = deck_text.replace(new RegExp("&"+"#"+"x27;", "g"), "'");
+    deck_text = deck_text.replace(new RegExp("&" + "quot;", "g"), "\"");
+    onmousemove = function(e){
+        mouse_x = e.clientX + window.scrollX;
+        mouse_y = e.clientY * (0.5) + 80 + window.scrollY;
+    }
+    function showImg(el) {
+        var new_src = el.getAttribute('data-src');
+        cursor_img = document.getElementById("cursor-follower");
+        cursor_img.style.left = mouse_x + 30 + "px";
+        cursor_img.style.top = mouse_y + 30 + "px";
+        cursor_img.src = new_src;
+        cursor_img.style.display = "block";
+    }
+    function clearImg() {
+        cursor_img = document.getElementById("cursor-follower");
+        cursor_img.src = "https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/Cardback.png";
+        cursor_img.style.display = "none";
+    }
+
+    function changeLike() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/toggle_like/" + key + "/";
+    }
+
+    function changeHeart() {
+        var liked = document.getElementById("liked");
+        var not_liked = document.getElementById("not-liked");
+        if (liked.style.display === "none") {
+            liked.style.display = "block";
+            not_liked.style.display = "none";
+        } else {
+            liked.style.display = "none";
+            not_liked.style.display = "block";
+        }
+    }
+    {% if liked %}
+    changeHeart();
+    changeHeart();
+    {% endif %}
+
+    {% if liked %}
+    changeHeart();
+    {% endif %}
+
+    function retractDeck() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/retract_deck/" + key + "/";
+    }
+
+    function sendToAdvanced() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const creator = url_split[url_split.length - 3];
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/" + creator + "/" + key + "/advanced_deck_details/"
+    }
+
+    function copyDeck() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/copy_deck/" + key + "/";
+    }
+
+    function publishDeck() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/publish_deck/" + key + "/";
+    }
+    function modifyDeck() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/create_deck/" + key + "/";
+    }
+    function downloadDeck() {
+        var element = document.createElement('a');
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(deck_text));
+        element.setAttribute('download', 'deck.txt');
+
+        element.style.display = 'none';
+        document.body.appendChild(element);
+
+        element.click();
+
+        document.body.removeChild(element);
+    }
+
+    function deleteDeck() {
+        const current_url = document.URL;
+        const url_split = current_url.split("/");
+        const key = url_split[url_split.length - 2];
+        location.href = "/decks/delete_deck/" + key + "/";
+    }
+</script>
+{% endblock %}

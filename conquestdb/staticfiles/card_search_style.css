@@ -1,0 +1,301 @@
+.Card {
+    height: 250px;
+    width: 178px;
+}
+
+.filters-container {
+    margin-top: 50px;
+    max-width: 100vw;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#myform {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#prev-page {
+    position:relative;
+    left:0;
+    top:0;
+    height: 100px;
+    width: 100px;
+    grid-area: prev-1;
+}
+
+#prev-page-2 {
+    display: none;
+    position:relative;
+    left:0;
+    bottom:0;
+    height: 100px;
+    width: 100px;
+    grid-area: prev-2;
+}
+
+#next-page {
+    position:relative;
+    right:0;
+    top:0;
+    height: 100px;
+    width: 100px;
+    grid-area: next-1;
+}
+
+#next-page-2 {
+    display: none;
+    position:relative;
+    right:0;
+    bottom:0;
+    height: 100px;
+    width: 100px;
+    grid-area: next-2;
+}
+
+#buttons-container {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+#view-as, #view-as-selector {
+    margin-left: 50px;
+    display: none;
+}
+
+#submit {
+    border: none;
+    background-color: green;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+#clear-filter {
+    border: none;
+    background-color: red;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+#cardBinder {
+    margin:auto;
+    border: 0.05em solid red;
+    display:flex;
+    flex-direction:row;
+    flex-wrap: wrap;
+    max-width: 1300px;
+    justify-content:center;
+    grid-area: cards;
+}
+
+#cardBinderContainer {
+    display:grid;
+    grid-template-areas:
+    "prev-1 cards next-1"
+    ". cards ."
+    "prev-2 cards next-2";
+    grid-template-columns: 100px auto 100px;
+    max-width: 1200px;
+    margin: auto;
+    position: relative;
+}
+
+#responseMessage {
+    margin:auto;
+    background: #f9f9f9;
+    display:flex;
+    flex-direction:row;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    justify-content:center;
+}
+
+.page {
+    margin:auto;
+    display:flex;
+    flex-direction:row;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    justify-content:center;
+    gap: 20px;
+}
+
+.ranges-grid {
+    width: min(1000px, 90vw);
+    height: auto;
+    border: 5px solid green;
+    display: grid;
+    grid-row-gap: 1px;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+    "p-card-name search p-traits traits"
+    "p-text p-text p-text p-text"
+    "text-input text-input text-input text-input"
+    "p-card-type card-type p-faction faction"
+    "p-loyalty loyalty p-shields shields"
+    "min-cost min-cost-entry max-cost max-cost-entry"
+    "min-command min-command-entry max-command max-command-entry"
+    "min-attack min-attack-entry max-attack max-attack-entry"
+    "min-health min-health-entry max-health max-health-entry"
+    "p-cycle cycle p-war-pack war-pack"
+    "p-keyword keyword p-sector sector"
+    "p-order order p-asc-desc asc-desc";
+}
+
+.grid-item {
+    min-height: 15px;
+}
+
+#textInput {
+    min-height: 80px;
+}
+
+#p-keyword {
+    grid-area: p-keyword;
+}
+
+#keywordInput {
+    grid-area: keyword;
+}
+
+#p-sector {
+    grid-area: p-sector;
+}
+
+#sector {
+    grid-area: sector;
+}
+
+#card-counts-pages {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#p-loyalty {
+    grid-area: p-loyalty;
+}
+
+#loyalty {
+    grid-area: loyalty;
+}
+
+#p-shields {
+    grid-area: p-shields;
+}
+
+#shields {
+    grid-area: shields;
+}
+
+#min-cost {
+    grid-area: min-cost;
+}
+
+#minCost {
+    grid-area: min-cost-entry;
+}
+
+#max-cost {
+    grid-area: max-cost;
+}
+
+#maxCost {
+    grid-area: max-cost-entry;
+}
+
+#min-command {
+    grid-area: min-command;
+}
+
+#minCommand {
+    grid-area: min-command-entry;
+}
+
+#max-command {
+    grid-area: max-command;
+}
+
+#maxCommand {
+    grid-area: max-command-entry;
+}
+
+#min-health {
+    grid-area: min-health;
+}
+
+#minHealth {
+    grid-area: min-health-entry;
+}
+
+#max-health {
+    grid-area: max-health;
+}
+
+#maxHealth {
+    grid-area: max-health-entry;
+}
+
+#min-attack {
+    grid-area: min-attack;
+}
+
+#minAttack {
+    grid-area: min-attack-entry;
+}
+
+#max-attack {
+    grid-area: max-attack;
+}
+
+#maxAttack {
+    grid-area: max-attack-entry;
+}
+
+#p-war-pack {
+    grid-area: p-war-pack;
+}
+
+#war-pack {
+    grid-area: war-pack;
+}
+
+#p-cycle {
+    grid-area: p-cycle;
+}
+
+#cycle {
+    grid-area: cycle;
+}
+
+#p-order {
+    grid-area: p-order;
+}
+
+#order {
+    grid-area: order;
+}
+
+#p-asc-desc {
+    grid-area: p-asc-desc;
+}
+
+#asc-desc {
+    grid-area: asc-desc;
+}
