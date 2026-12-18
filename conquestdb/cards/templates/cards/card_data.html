@@ -10,71 +10,73 @@
 {% load static %}
 <link rel="stylesheet" href="{% static 'card_data.css' %}">
     <div id="main-container">
-        <div id="card-container">
-			<!-- NOTE: should be storing images in a RotatedImages folder.-->
-        	<img id="card-image" {%if card_type == "Planet" %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/PlanetImages/{{ image_name }}.png" {% else %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png" {% endif %} {% if rotate %} class="rotated-card-image" {% else %} class="card-image"{% endif %}>
-        	{% if card_type == "Warlord" %}
-            	<br><button id="bloodied-toggle" style="color:black" onclick="changeBloodied();">View Bloodied Side</button>
-        	{% elif errata_text == "There is Errata" %}
-            	<br><button id="errata-toggle" style="color:black" onclick="changeErrata();">View Errata Version</button>
-        	{% endif %}
-        </div>
-        <div id="card-info">
-            <h2>{{ card_name }}</h2>
-            <h3>{{ cycle_text|linebreaks }}</h3>
-            <h3>{{ faction }}</h3>
-            <h3>{% if card_type != "Warlord" %} {{ loyalty }} {% endif %} {{ card_type }}</h3>
-            <h3><b>{{ traits }}</b></h3>
-            <h3 id="text">{{ text|linebreaks }}</h3>
-			{% if card_name == "Tzeentch's Firestorm" %}
-				<h3>Cost: X</h3>
-            {% elif cost != "-1" %}
-                <h3>Cost: {{ cost }}</h3>
-            {% endif %}
-            <p></p>
-            {% if shields != "0" %}
-                <h3>Shields: {{ shields }}</h3>
-            {% endif %}
-            {% if card_type == "Warlord" %}
-                <h3>{{ attack }} attack, {{ health }} health</h3>
-            {% elif is_unit == "True" %}
-                <h3>{{ command }} command, {{ attack }} attack, {{ health }} health</h3>
-            {% endif %}
-            {% if card_type == "Warlord" %}
-                <h3>When bloodied:</h3>
-                <h3>{{ bloodied_text|linebreaks }}</h3>
-                <h3>{{ bloodied_attack }} attack, {{ bloodied_health }} health</h3>
-            {% endif %}
-            <h3>Quantity: {{ quantity }}</h3>
-        </div>
-        {% if errata_text == "There is Errata" %}
-        <div id="errata-card-info">
-            <h2>{{ errata_card_name }}</h2>
-            <h3>{{ errata_cycle_text|linebreaks }}</h3>
-            <h3>{{ errata_faction }}</h3>
-            <h3>{{ errata_loyalty }} {{ errata_card_type }}</h3>
-            <h3>{{ errata_traits }}</h3>
-            <h3 id="text-errata">{{ errata_full_text|linebreaks }}</h3>
-            {% if errata_cost != "-1" %}
-                <h3>Cost: {{ errata_cost }}</h3>
-            {% endif %}
-            <p></p>
-            {% if errata_shields != "0" %}
-                <h3>Shields: {{ errata_shields }}</h3>
-            {% endif %}
-            {% if errata_card_type == "Warlord" %}
-                <h3>{{ errata_attack }} attack, {{ errata_health }} health</h3>
-            {% elif errata_is_unit == "True" %}
-                <h3>{{ errata_command }} command, {{ errata_attack }} attack, {{ errata_health }} health</h3>
-            {% endif %}
-            {% if errata_card_type == "Warlord" %}
-                <h3>When bloodied:</h3>
-                <h3>{{ errata_bloodied_text|linebreaks }}</h3>
-                <h3>{{ errata_bloodied_attack }} attack, {{ errata_bloodied_health }} health</h3>
-            {% endif %}
-            <h3>Quantity: {{ errata_quantity }}</h3>
-        </div>
-        {% endif %}
+		<div id="grid-container">
+			<div id="card-container">
+				<!-- NOTE: should be storing images in a RotatedImages folder.-->
+				<img id="card-image" {%if card_type == "Planet" %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/PlanetImages/{{ image_name }}.png" {% else %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png" {% endif %} {% if rotate %} class="rotated-card-image" {% else %} class="card-image"{% endif %}>
+				{% if card_type == "Warlord" %}
+				<br><button id="bloodied-toggle" style="color:black" onclick="changeBloodied();">View Bloodied Side</button>
+				{% elif errata_text == "There is Errata" %}
+				<br><button id="errata-toggle" style="color:black" onclick="changeErrata();">View Errata Version</button>
+				{% endif %}
+			</div>
+			<div id="card-info">
+				<h2>{{ card_name }}</h2>
+				<h3>{{ cycle_text|linebreaks }}</h3>
+				<h3>{{ faction }}</h3>
+				<h3>{% if card_type != "Warlord" %} {{ loyalty }} {% endif %} {{ card_type }}</h3>
+				<h3><b>{{ traits }}</b></h3>
+				<h3 id="text">{{ text|linebreaks }}</h3>
+				{% if card_name == "Tzeentch's Firestorm" %}
+					<h3>Cost: X</h3>
+				{% elif cost != "-1" %}
+					<h3>Cost: {{ cost }}</h3>
+				{% endif %}
+				<p></p>
+				{% if shields != "0" %}
+					<h3>Shields: {{ shields }}</h3>
+				{% endif %}
+				{% if card_type == "Warlord" %}
+					<h3>{{ attack }} attack, {{ health }} health</h3>
+				{% elif is_unit == "True" %}
+					<h3>{{ command }} command, {{ attack }} attack, {{ health }} health</h3>
+				{% endif %}
+				{% if card_type == "Warlord" %}
+					<h3>When bloodied:</h3>
+					<h3>{{ bloodied_text|linebreaks }}</h3>
+					<h3>{{ bloodied_attack }} attack, {{ bloodied_health }} health</h3>
+				{% endif %}
+				<h3>Quantity: {{ quantity }}</h3>
+			</div>
+			{% if errata_text == "There is Errata" %}
+			<div id="errata-card-info">
+				<h2>{{ errata_card_name }}</h2>
+				<h3>{{ errata_cycle_text|linebreaks }}</h3>
+				<h3>{{ errata_faction }}</h3>
+				<h3>{{ errata_loyalty }} {{ errata_card_type }}</h3>
+				<h3>{{ errata_traits }}</h3>
+				<h3 id="text-errata">{{ errata_full_text|linebreaks }}</h3>
+				{% if errata_cost != "-1" %}
+					<h3>Cost: {{ errata_cost }}</h3>
+				{% endif %}
+				<p></p>
+				{% if errata_shields != "0" %}
+					<h3>Shields: {{ errata_shields }}</h3>
+				{% endif %}
+				{% if errata_card_type == "Warlord" %}
+					<h3>{{ errata_attack }} attack, {{ errata_health }} health</h3>
+				{% elif errata_is_unit == "True" %}
+					<h3>{{ errata_command }} command, {{ errata_attack }} attack, {{ errata_health }} health</h3>
+				{% endif %}
+				{% if errata_card_type == "Warlord" %}
+					<h3>When bloodied:</h3>
+					<h3>{{ errata_bloodied_text|linebreaks }}</h3>
+					<h3>{{ errata_bloodied_attack }} attack, {{ errata_bloodied_health }} health</h3>
+				{% endif %}
+				<h3>Quantity: {{ errata_quantity }}</h3>
+			</div>
+			{% endif %}
+		</div>
     </div>
         {% if card_type == "Warlord" %}
             <div class="sig-squad-center">
