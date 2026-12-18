@@ -9,19 +9,10 @@ import os
 import os.path
 import datetime
 import light_dark_dict
-from card_utils import convert_name_to_img_src, convert_name_to_hyperlink, convert_name_to_create_deck_hyperlink
+from card_utils import convert_name_to_img_src, convert_name_to_hyperlink
 from deck_utils import get_deck_given_key
-from PIL import Image, ImageDraw, ImageFont
-from .custom_card_creator.dict_inits.card_types_dict_positions import card_types_dictionary_positions
-from .custom_card_creator.dict_inits.command_dict import command_dictionary
-from .custom_card_creator.dict_inits.loyalty_dict import loyalty_dictionary
-from .custom_card_creator.dict_inits.icons_dict import icons_dict, special_text_dict
 import random
 import string
-from django.core.files.storage import FileSystemStorage
-from django.core.files.base import ContentFile
-from django.core.exceptions import ObjectDoesNotExist
-import file_inits
 from file_inits import increment_card_count, increment_date_csv_count
 import various_lists
 from .cardCreator import process_submitted_card, process_submitted_planet_card
@@ -77,38 +68,6 @@ pledges_array = various_lists.get_pledges_array()
 
 df = pd.DataFrame([x.as_dict() for x in card_array])
 planet_df = pd.DataFrame([x.as_dict() for x in planet_array])
-
-
-def save_as_csv():
-    new_df = df.copy()
-    quantities = []
-    for _, r in new_df.iterrows():
-        quantity_count = 3
-        if r["card type"] == "Warlord" or r["card type"] == "Synapse":
-            quantity_count = 1
-        elif r["card type"] == "Token":
-            quantity_count = 10
-        elif "Pledge" in r["traits"]:
-            quantity_count = 1
-        elif r["loyalty"] == "Signature":
-            found = False
-            for _, r_2 in new_df.iterrows():
-                if r_2["card type"] == "Warlord":
-                    sig_squad = cards_dict[r_2["name"]].signature_squad
-                    for a in range(len(sig_squad)):
-                        if r["name"] in sig_squad[a]:
-                            quantity_count = int(sig_squad[a][0])
-                            found = True
-                if found:
-                    break
-        quantities.append(quantity_count)
-    print(quantities)
-    new_df["useful_quantities"] = quantities
-    new_df.to_csv(os.getcwd() + "/conquestdb_card_data.csv")
-    new_planet_df = planet_df.copy()
-    quantities = [1 for _ in range(new_planet_df.shape[0])]
-    new_planet_df["useful_quantities"] = quantities
-    new_planet_df.to_csv(os.getcwd() + "/conquest_planet_data.csv")
 
 
 def index(request):
