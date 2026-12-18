@@ -3,7 +3,7 @@
 {% block meta %}
 <meta name="twitter:title" content="{{ card_name }}">
 <meta name="twitter:description" content="{{ text }}">
-<meta name="twitter:image" {% if rotate %} content="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png" {% else %} content="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png" {% endif %}>
+<meta name="twitter:image" content="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png">
 <meta name="twitter:card" content="summary_large_image">
 {% endblock %}
 {% block content %}
@@ -11,12 +11,13 @@
 <link rel="stylesheet" href="{% static 'card_data.css' %}">
     <div id="main-container">
         <div id="card-container">
-        <img id="card-image"  src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png"{% if rotate %} class="rotated-card-image" style="rotate:270deg; margin-top:-110px; padding-right:150px;"{% else %} class="card-image"{% endif %}>
-        {% if card_type == "Warlord" %}
-            <br><button id="bloodied-toggle" style="color:black" onclick="changeBloodied();">View Bloodied Side</button>
-        {% elif errata_text == "There is Errata" %}
-            <br><button id="errata-toggle" style="color:black" onclick="changeErrata();">View Errata Version</button>
-        {% endif %}
+			<!-- NOTE: should be storing images in a RotatedImages folder.-->
+        	<img id="card-image" {%if card_type == "Planet" %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/PlanetImages/{{ image_name }}.png" {% else %} src="https://s3.us-east-1.amazonaws.com/images.conquestdb.com/CardImages/{{ image_name }}.png" {% endif %} {% if rotate %} class="rotated-card-image" {% else %} class="card-image"{% endif %}>
+        	{% if card_type == "Warlord" %}
+            	<br><button id="bloodied-toggle" style="color:black" onclick="changeBloodied();">View Bloodied Side</button>
+        	{% elif errata_text == "There is Errata" %}
+            	<br><button id="errata-toggle" style="color:black" onclick="changeErrata();">View Errata Version</button>
+        	{% endif %}
         </div>
         <div id="card-info">
             <h2>{{ card_name }}</h2>
@@ -25,7 +26,9 @@
             <h3>{% if card_type != "Warlord" %} {{ loyalty }} {% endif %} {{ card_type }}</h3>
             <h3><b>{{ traits }}</b></h3>
             <h3 id="text">{{ text|linebreaks }}</h3>
-            {% if cost != "-1" %}
+			{% if card_name == "Tzeentch's Firestorm" %}
+				<h3>Cost: X</h3>
+            {% elif cost != "-1" %}
                 <h3>Cost: {{ cost }}</h3>
             {% endif %}
             <p></p>
@@ -72,11 +75,6 @@
             <h3>Quantity: {{ errata_quantity }}</h3>
         </div>
         {% endif %}
-        <div id="ban-info">
-            <h2>Banlist/Errata</h2>
-            <h3>{{ errata_text }}</h3>
-            <h3>{{ ban_text }}</h3>
-        </div>
     </div>
         {% if card_type == "Warlord" %}
             <div class="sig-squad-center">
